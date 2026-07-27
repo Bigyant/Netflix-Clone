@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #141414;
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 45px;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .logo {
+            width: 100px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile {
+            width: 30px;
+            border-radius: 4px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: url('https://assets.nflxext.com/ffe/siteui/vlv3/9d3533b2-0e2b-40b2-95e0-ecd7979cc88b/a3873901-5b7c-46eb-b9fa-12fea5197bd3/IN-en-20240311-popsignuptwoweeks-perspective_alpha_website_large.jpg') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            background-image: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 45px;
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: #e50914;
+            color: white;
+            border: none;
+        }
+
+        .btn-secondary {
+            background-color: rgba(109, 109, 110, 0.7);
+            color: white;
+            border: none;
+        }
+
+        /* Content Rows */
+        .content {
+            padding: 30px 45px;
+            margin-top: -150px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .row {
+            margin-bottom: 40px;
+        }
+
+        .row-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .row-content {
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+        }
+
+        .row-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .movie-card {
+            min-width: 220px;
+            height: 120px;
+            border-radius: 4px;
+            background-color: #333;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 50px 45px;
+            background-color: #000;
+            color: #757575;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-link {
+            color: #757575;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .hero-content {
+                padding: 0 20px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .content {
+                padding: 20px;
+                margin-top: -100px;
+            }
+            
+            .movie-card {
+                min-width: 150px;
+                height: 85px;
+            }
+            
+            .footer-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix Logo" class="logo">
+        <div class="nav-right">
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">TV Shows</a>
+                <a href="#">Movies</a>
+                <a href="#">New & Popular</a>
+                <a href="#">My List</a>
+            </div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile" class="profile">
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Unlimited movies, TV shows, and more</h1>
+            <p class="hero-subtitle">Watch anywhere. Cancel anytime.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary">Play</button>
+                <button class="btn btn-secondary">More Info</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Rows -->
+    <div class="content">
+        <div class="row">
+            <h2 class="row-title">Popular on Netflix</h2>
+            <div class="row-content" id="popular-row"></div>
+        </div>
+        <div class="row">
+            <h2 class="row-title">Trending Now</h2>
+            <div class="row-content" id="trending-row"></div>
+        </div>
+        <div class="row">
+            <h2 class="row-title">Continue Watching</h2>
+            <div class="row-content" id="continue-row"></div>
+        </div>
+        <div class="row">
+            <h2 class="row-title">My List</h2>
+            <div class="row-content" id="mylist-row"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Questions? Call 1-844-505-2993</p>
+        <div class="footer-links">
+            <a href="#" class="footer-link">FAQ</a>
+            <a href="#" class="footer-link">Help Center</a>
+            <a href="#" class="footer-link">Account</a>
+            <a href="#" class="footer-link">Media Center</a>
+            <a href="#" class="footer-link">Investor Relations</a>
+            <a href="#" class="footer-link">Jobs</a>
+            <a href="#" class="footer-link">Ways to Watch</a>
+            <a href="#" class="footer-link">Terms of Use</a>
+            <a href="#" class="footer-link">Privacy</a>
+            <a href="#" class="footer-link">Cookie Preferences</a>
+            <a href="#" class="footer-link">Corporate Information</a>
+            <a href="#" class="footer-link">Contact Us</a>
+            <a href="#" class="footer-link">Speed Test</a>
+            <a href="#" class="footer-link">Legal Notices</a>
+            <a href="#" class="footer-link">Only on Netflix</a>
+        </div>
+    </footer>
+
+    <script>
+        // Sample movie data - in a real app, this would come from an API
+        const movies = [
+            { id: 1, title: "Stranger Things", image: "https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg" },
+            { id: 2, title: "The Witcher", image: "https://image.tmdb.org/t/p/w500/8WUVHemHFH2ZIP6vw8x7AlKB2oG.jpg" },
+            { id: 3, title: "Money Heist", image: "https://image.tmdb.org/t/p/w500/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg" },
+            { id: 4, title: "The Queen's Gambit", image: "https://image.tmdb.org/t/p/w500/zU0htwkhNvBQdVSIKB9s6hgVeFK.jpg" },
+            { id: 5, title: "Bridgerton", image: "https://image.tmdb.org/t/p/w500/kjXi9eaUQEQK0F53EpUOKtX4lBV.jpg" },
+            { id: 6, title: "The Crown", image: "https://image.tmdb.org/t/p/w500/jIzXizKSDyGmHUbAeZ5UD5dEUm4.jpg" },
+            { id: 7, title: "Dark", image: "https://image.tmdb.org/t/p/w500/5Lo4sWXQZ6l6x0DZAkQCO6qXFXh.jpg" },
+            { id: 8, title: "Ozark", image: "https://image.tmdb.org/t/p/w500/pCGyohvZbxZywDgPxkqGXqvsQ4.jpg" }
+        ];
+
+        // Function to create movie cards
+        function createMovieCard(movie) {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            card.style.background = `url(${movie.image}) center/cover no-repeat`;
+            card.setAttribute('data-id', movie.id);
+            return card;
+        }
+
+        // Populate rows with movie cards
+        function populateRows() {
+            const popularRow = document.getElementById('popular-row');
+            const trendingRow = document.getElementById('trending-row');
+            const continueRow = document.getElementById('continue-row');
+            const mylistRow = document.getElementById('mylist-row');
+
+            // Shuffle movies for different rows
+            const shuffledMovies = [...movies].sort(() => 0.5 - Math.random());
+
+            shuffledMovies.forEach(movie => {
+                popularRow.appendChild(createMovieCard(movie));
+            });
+
+            [...movies].sort(() => 0.5 - Math.random()).forEach(movie => {
+                trendingRow.appendChild(createMovieCard(movie));
+            });
+
+            [...movies].sort(() => 0.5 - Math.random()).forEach(movie => {
+                continueRow.appendChild(createMovieCard(movie));
+            });
+
+            [...movies].sort(() => 0.5 - Math.random()).forEach(movie => {
+                mylistRow.appendChild(createMovieCard(movie));
+            });
+        }
+
+        // Initialize the page
+        window.onload = function() {
+            populateRows();
+        };
+    </script>
+</body>
+</html>
